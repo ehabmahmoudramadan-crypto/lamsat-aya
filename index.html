@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لمسة آية | أناقة بلمسة مختلفة</title>
+  <meta name="description" content="لمسة آية - متجر أزياء نسائية أنيقة. اكتشفي أحدث صيحات الموضة مع توصيل لباب بيتك في كل مصر.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-top">
+    <i class="fas fa-truck"></i>
+    شحن مجاني لكل مصر على الطلبات فوق 500 جنيه | الدفع عند الاستلام &amp; انستاباي
+  </div>
+  <nav>
+    <div class="logo-container">
+      <a href="#"><img src="logo.svg" alt="لمسة آية"></a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#categories">الأقسام</a></li>
+      <li><a href="#products">المنتجات</a></li>
+      <li><a href="#about">عن لمسة آية</a></li>
+      <li><a href="#reviews">آراء العملاء</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button onclick="openSearch()" title="بحث"><i class="fas fa-search"></i></button>
+      <button onclick="openWishlist()" title="المفضلة"><i class="fas fa-heart"></i></button>
+      <button onclick="openCart()" title="السلة">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+    <button class="mobile-menu" onclick="openMobileNav()"><i class="fas fa-bars"></i></button>
+  </nav>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="cart-overlay" id="mobileNavOverlay" onclick="closeMobileNav()"></div>
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-header">
+    <img src="logo.svg" alt="لمسة آية" style="height:45px">
+    <button class="mobile-nav-close" onclick="closeMobileNav()"><i class="fas fa-times"></i></button>
+  </div>
+  <ul>
+    <li><a href="#home" onclick="closeMobileNav()">الرئيسية</a></li>
+    <li><a href="#categories" onclick="closeMobileNav()">الأقسام</a></li>
+    <li><a href="#products" onclick="closeMobileNav()">المنتجات</a></li>
+    <li><a href="#about" onclick="closeMobileNav()">عن لمسة آية</a></li>
+    <li><a href="#reviews" onclick="closeMobileNav()">آراء العملاء</a></li>
+  </ul>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay" onclick="closeSearch(event)">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="ابحثي عن منتج..." oninput="filterProducts()">
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-badge">وصلنا أكتر من 10,000 عميلة</span>
+    <h1>أناقة <span>بلمسة</span> مختلفة</h1>
+    <p>اكتشفي عالم الأناقة والتميز مع لمسة آية. ملابس نسائية أنيقة من أحسن المصانع بتوصيل لباب بيتك في كل مصر</p>
+    <div class="hero-buttons">
+      <a href="#products" class="btn btn-primary"><i class="fas fa-shopping-bag"></i> تسوقي دلوقتي</a>
+      <a href="#categories" class="btn btn-secondary"><i class="fas fa-th-large"></i> تصفحي الأقسام</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="section-header">
+    <h2>تسوقي <span>حسب القسم</span></h2>
+    <div class="divider"></div>
+    <p>اختاري القسم المفضل ليكي وابدأي التسوق</p>
+  </div>
+  <div class="categories-grid">
+    <div class="category-card active" onclick="filterByCategory('all')">
+      <div class="icon">👗</div>
+      <h3>الكل</h3>
+      <p>جميع المنتجات</p>
+    </div>
+    <div class="category-card" onclick="filterByCategory('abaya')">
+      <div class="icon">🕌</div>
+      <h3>عبايات</h3>
+      <p>عبايات أنيقة ومحتشمة</p>
+    </div>
+    <div class="category-card" onclick="filterByCategory('dress')">
+      <div class="icon">👗</div>
+      <h3>فساتين</h3>
+      <p>فساتين سواريه وكارجو</p>
+    </div>
+    <div class="category-card" onclick="filterByCategory('top')">
+      <div class="icon">👚</div>
+      <h3>بلوزات وتيشيرتات</h3>
+      <p>بلوزات أنيقة لكل المناسبات</p>
+    </div>
+    <div class="category-card" onclick="filterByCategory('set')">
+      <div class="icon">✨</div>
+      <h3>طقم كامل</h3>
+      <p>أطقم متكاملة جاهزة</p>
+    </div>
+    <div class="category-card" onclick="filterByCategory('skirt')">
+      <div class="icon">🩱</div>
+      <h3>تنانير</h3>
+      <p>تنانير أنيقة ومودرن</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-header">
+    <h2>أحدث <span>المنتجات</span></h2>
+    <div class="divider"></div>
+    <p>اكتشفي أحدث وصولنا من الملابس النسائية الأنيقة</p>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <!-- Products will be loaded by JS -->
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features-section" id="features">
+  <div class="section-header">
+    <h2>ليه <span>لمسة آية</span>؟</h2>
+    <div class="divider"></div>
+    <p>بنقدملك أحسن تجربة تسوق أونلاين في مصر</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🚚</div>
+      <h3>شحن سريع لكل مصر</h3>
+      <p>بنوصلك طلبك لباب بيتك في أي مكان في مصر خلال 2-5 أيام عمل</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💰</div>
+      <h3>الدفع عند الاستلام</h3>
+      <p>ادفعي لما تستلمي طلبك. مفيش أي مخاطرة عليكي</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <h3>انستاباي ومحافظ إلكترونية</h3>
+      <p>ادفعي بانستاباي أو أي محافظة إلكترونية بكل أمان وسرعة</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⭐</div>
+      <h3>جودة مضمونة</h3>
+      <p>كل منتجاتنا من أحسن المصانع بأجود الخامات وأحلى التصاميم</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT METHODS -->
+<section class="payment-section" id="payment">
+  <div class="section-header">
+    <h2>طرق <span>الدفع</span></h2>
+    <div class="divider"></div>
+    <p>اختاري الطريقة اللي تناسبك</p>
+  </div>
+  <div class="payment-methods">
+    <div class="payment-card">
+      <div class="pay-icon">💵</div>
+      <div class="pay-info">
+        <h4>الدفع عند الاستلام</h4>
+        <p>ادفعي كاش لما تستلمي الطلب</p>
+      </div>
+    </div>
+    <div class="payment-card">
+      <div class="pay-icon">📲</div>
+      <div class="pay-info">
+        <h4>انستاباي</h4>
+        <p>تحويل فوري عبر انستاباي</p>
+      </div>
+    </div>
+    <div class="payment-card">
+      <div class="pay-icon">🏦</div>
+      <div class="pay-info">
+        <h4>فودافون كاش</h4>
+        <p>ادعي من محفظة فودافون كاش</p>
+      </div>
+    </div>
+    <div class="payment-card">
+      <div class="pay-icon">💳</div>
+      <div class="pay-info">
+        <h4>فوري</h4>
+        <p>ادفعي من أي فرع فوري</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="reviews">
+  <div class="section-header">
+    <h2>آراء <span>عملائنا</span></h2>
+    <div class="divider"></div>
+    <p>بنحب نسمع رأيكم عشان نتحسن دايماً</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"فعلاً جودة الملابس ممتازة والتوصيل كان سريع أوي. الموديلات حلوة أوي وبنصح كل صاحباتي يطلبوا من لمسة آية"</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">ن</div>
+        <div>
+          <div class="testimonial-name">نورهان أحمد</div>
+          <div class="testimonial-location">القاهرة</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"أول مرة أطلب أونلاين والحمدلстве كانت تجربة ممتازة. الطلب وصلني سليم والقماش فعلاً جميل وسعره معقول جداً"</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">م</div>
+        <div>
+          <div class="testimonial-name">مريم حسن</div>
+          <div class="testimonial-location">الإسكندرية</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"بحب الموديلات اللي عندكم أوي. كل ما حد يشوفني بسألني بلبس منين. شكرًا لمسة آية على الأناقة دي!"</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">س</div>
+        <div>
+          <div class="testimonial-name">سارة عبد الرحمن</div>
+          <div class="testimonial-location">المنصورة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="background: white;">
+  <div class="section-header">
+    <h2>عن <span>لمسة آية</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div style="max-width:800px; margin:0 auto; text-align:center;">
+    <p style="font-size:17px; line-height:2; color:var(--text); margin-bottom:20px;">
+      <strong style="color:var(--gold);">لمسة آية</strong> بدأت من حب الأناقة والتميز في الملابس النسائية. إحنا فريق صغير شغوف بالموضة، بنختارلك أحدث الموديلات من أحسن المصانع في مصر عشان تبقي دايماً أنيقة ومختلف عن أي حد تاني.
+    </p>
+    <p style="font-size:17px; line-height:2; color:var(--text); margin-bottom:20px;">
+      بنؤمن إن كل امرأة تستحق تلبس حاجة حلوة بسعر معقول. عشان كده بنشتغل على إن كل منتج يوصلك بجودة عالية وأسعار مناسبة، مع توصيل لباب بيتك في أي مكان في مصر.
+    </p>
+    <div style="display:flex; justify-content:center; gap:40px; margin-top:30px; flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-size:36px; font-weight:800; color:var(--gold);">+10,000</div>
+        <div style="color:var(--text); font-size:14px;">عميلة سعيدة</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:36px; font-weight:800; color:var(--gold);">+500</div>
+        <div style="color:var(--text); font-size:14px;">موديل مختلف</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:36px; font-weight:800; color:var(--gold);">24/7</div>
+        <div style="color:var(--text); font-size:14px;">خدمة عملاء</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RETURN POLICY -->
+<section class="section" id="policy">
+  <div class="section-header">
+    <h2>سياسة <span>الاستبدال والاسترجاع</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div style="max-width:800px; margin:0 auto;">
+    <div style="background:white; border-radius:20px; padding:35px; box-shadow:var(--shadow);">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:25px;">
+        <div>
+          <h3 style="color:var(--gold); font-size:18px; margin-bottom:12px;"><i class="fas fa-exchange-alt" style="margin-left:8px;"></i>الاستبدال</h3>
+          <ul style="list-style:none; line-height:2.2; color:var(--text); font-size:14px;">
+            <li>✓ يمكن الاستبدال خلال <strong>7 أيام</strong> من تاريخ الاستلام</li>
+            <li>✓ المنتج لازم يكون في حالته الأصلية ومفيش عليه علامات استعمال</li>
+            <li>✓ التاج (البطاقة) لازم يكون موجود ومقلوعش</li>
+            <li>✓ الشحن على العميل في حالة الاستبدال</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="color:var(--rose); font-size:18px; margin-bottom:12px;"><i class="fas fa-undo" style="margin-left:8px;"></i>الاسترجاع</h3>
+          <ul style="list-style:none; line-height:2.2; color:var(--text); font-size:14px;">
+            <li>✓ يمكن استرجاع المبلغ خلال <strong>3 أيام</strong> من تاريخ الاستلام</li>
+            <li>✓ المبلغ يرجع بنفس طريقة الدفع</li>
+            <li>✓ في حالة الدفع عند الاستلام يتحول المبلغ لبنك أو فودافون كاش</li>
+            <li>✗ مش بنقبل إرجاع في حالة الملابس الداخلية</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:25px; padding:18px; background:var(--cream); border-radius:12px; text-align:center;">
+        <p style="color:var(--text); font-size:14px;">
+          <i class="fas fa-headset" style="color:var(--gold); margin-left:5px;"></i>
+          لأي استفسار liên quan للاستبدال أو الاسترجاع، تواصلي معانا على
+          <strong style="color:var(--gold);">واتساب</strong> أو اتصلي على
+          <strong style="color:var(--gold);">01000000000</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background: linear-gradient(135deg, #2C2C2C, #3a3a3a); padding: 70px 5%; text-align: center;">
+  <h2 style="font-size:32px; color:white; margin-bottom:12px;">جاهزة تبدأي التسوق؟ 🛍️</h2>
+  <p style="color:#ccc; margin-bottom:25px; font-size:16px;">اطلبي دلوقتي واستمتعي بشحن مجاني على أول طلب ليكِ</p>
+  <a href="#products" class="btn btn-primary" style="font-size:18px; padding: 16px 45px;">ابدأي التسوق</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="logo.svg" alt="لمسة آية">
+      <p>لمسة آية - متجرك المفضل للملابس النسائية الأنيقة في مصر. بنقدملك أحدث صيحات الموضة بجودة عالية وأسعار معقولة.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#products">المنتجات</a></li>
+        <li><a href="#categories">الأقسام</a></li>
+        <li><a href="#about">عن لمسة آية</a></li>
+        <li><a href="#reviews">آراء العملاء</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>المساعدة</h4>
+      <ul>
+        <li><a href="#policy">سياسة الاستبدال والاسترجاع</a></li>
+        <li><a href="#payment">الشحن والدفع</a></li>
+        <li><a href="#features">ليه لمسة آية؟</a></li>
+        <li><a href="https://wa.me/201000000000" target="_blank">اتصلي بنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معانا</h4>
+      <ul>
+        <li><a href="#"><i class="fas fa-phone" style="margin-left:8px; color:var(--gold)"></i>01000000000</a></li>
+        <li><a href="#"><i class="fab fa-whatsapp" style="margin-left:8px; color:var(--gold)"></i>واتساب</a></li>
+        <li><a href="#"><i class="fas fa-envelope" style="margin-left:8px; color:var(--gold)"></i>info@lamsaaya.com</a></li>
+        <li><a href="#"><i class="fas fa-map-marker-alt" style="margin-left:8px; color:var(--gold)"></i>مصر</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 لمسة آية. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-bag"></i> سلة التسوق</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">
+      <span>الإجمالي:</span>
+      <span id="cartTotal">0 ج.م</span>
+    </div>
+    <button class="cart-checkout" onclick="openOrderModal()">إتمام الطلب <i class="fas fa-arrow-left"></i></button>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOrderModal()"><i class="fas fa-times"></i></button>
+    <h2>إتمام <span>الطلب</span></h2>
+    <p>امتلي البيانات دي وهنكلمك نأكد الطلب</p>
+    
+    <div class="order-summary" id="orderSummary">
+      <h3><i class="fas fa-receipt"></i> ملخص الطلب</h3>
+      <div id="orderItems"></div>
+      <div class="order-item">
+        <span>المجموع:</span>
+        <span id="orderTotal">0 ج.م</span>
+      </div>
+      <div class="order-item">
+        <span>الشحن:</span>
+        <span id="orderShipping">مجاني</span>
+      </div>
+      <div class="order-item" style="border-top:2px solid var(--gold); padding-top:12px;">
+        <span>الإجمالي النهائي:</span>
+        <span id="orderFinalTotal">0 ج.م</span>
+      </div>
+    </div>
+
+    <form id="orderForm" onsubmit="submitOrder(event)">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> الاسم الكامل</label>
+        <input type="text" id="customerName" placeholder="اكتبي اسمك الكامل" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-phone"></i> رقم الموبايل</label>
+        <input type="tel" id="customerPhone" placeholder="01xxxxxxxxx" required pattern="[0-9]{11}">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-phone"></i> رقم الموبايل (تاني)</label>
+        <input type="tel" id="customerPhone2" placeholder="01xxxxxxxxx" required pattern="[0-9]{11}">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-map-marker-alt"></i> العنوان بالتفصيل</label>
+        <textarea id="customerAddress" placeholder="المدينة، الشارع، العلامة المميزة..." required></textarea>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-city"></i> المحافظة</label>
+        <select id="customerGovernorate" required>
+          <option value="">اختاري المحافظة</option>
+          <option>القاهرة</option>
+          <option>الإسكندرية</option>
+          <option>الجيزة</option>
+          <option>الشرقية</option>
+          <option>الغربية</option>
+          <option>المنوفية</option>
+          <option>القليوبية</option>
+          <option>البحيرة</option>
+          <option>كفر الشيخ</option>
+          <option>دمياط</option>
+          <option>الفيوم</option>
+          <option>بني سويف</option>
+          <option>المنيا</option>
+          <option>أسيوط</option>
+          <option>سوهاج</option>
+          <option>قنا</option>
+          <option>الأقصر</option>
+          <option>أسوان</option>
+          <option>البحر الأحمر</option>
+          <option>الوادي الجديد</option>
+          <option>مطروح</option>
+          <option>شمال سيناء</option>
+          <option>جنوب سيناء</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-credit-card"></i> طريقة الدفع</label>
+        <div class="payment-options">
+          <div class="payment-option" onclick="selectPayment(this, 'cod')">
+            <span class="pay-icon">💵</span>
+            <span class="pay-label">الدفع عند الاستلام</span>
+          </div>
+          <div class="payment-option" onclick="selectPayment(this, 'instapay')">
+            <span class="pay-icon">📲</span>
+            <span class="pay-label">انستاباي</span>
+          </div>
+          <div class="payment-option" onclick="selectPayment(this, 'vodafone')">
+            <span class="pay-icon">🏦</span>
+            <span class="pay-label">فودافون كاش</span>
+          </div>
+          <div class="payment-option" onclick="selectPayment(this, 'fawry')">
+            <span class="pay-icon">💳</span>
+            <span class="pay-label">فوري</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group" id="paymentDetailsGroup" style="display:none;">
+        <label><i class="fas fa-info-circle"></i> بيانات الدفع</label>
+        <input type="text" id="paymentDetails" placeholder="رقم المحفظة أو بيانات التحويل">
+      </div>
+
+      <button type="submit" class="submit-order">
+        <i class="fas fa-check-circle"></i> تأكيد الطلب
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/201118736366" target="_blank" class="whatsapp-float" title="تواصل معانا على الواتساب">
+  <i class="fab fa-whatsapp"></i>
+  <span class="whatsapp-tooltip">ابعتيلنا واتساب</span>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
